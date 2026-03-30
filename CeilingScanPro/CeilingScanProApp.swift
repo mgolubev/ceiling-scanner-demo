@@ -1,21 +1,43 @@
-//
-//  CeilingScanProApp.swift
-//  CeilingScanPro
-//
-//  Created by Michael Golubev on 29.03.2026.
-//
-
 import SwiftUI
-import CoreData
+import UIKit
 
 @main
 struct CeilingScanProApp: App {
-    let persistenceController = PersistenceController.shared
+    @StateObject private var container = AppContainer()
+
+    init() {
+        configureNavigationBarAppearance()
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            RootView(store: container.projectStore)
         }
+    }
+
+    private func configureNavigationBarAppearance() {
+        let standardAppearance = UINavigationBarAppearance()
+        standardAppearance.configureWithDefaultBackground()
+        standardAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor(AppTheme.textPrimary)
+        ]
+        standardAppearance.largeTitleTextAttributes = [
+            .foregroundColor: UIColor(AppTheme.textPrimary)
+        ]
+
+        let scrollEdgeAppearance = UINavigationBarAppearance()
+        scrollEdgeAppearance.configureWithTransparentBackground()
+        scrollEdgeAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor(AppTheme.textPrimary)
+        ]
+        scrollEdgeAppearance.largeTitleTextAttributes = [
+            .foregroundColor: UIColor(AppTheme.textPrimary)
+        ]
+
+        let navigationBarAppearance = UINavigationBar.appearance()
+        navigationBarAppearance.standardAppearance = standardAppearance
+        navigationBarAppearance.compactAppearance = standardAppearance
+        navigationBarAppearance.scrollEdgeAppearance = scrollEdgeAppearance
+        navigationBarAppearance.tintColor = UIColor(AppTheme.accent)
     }
 }
